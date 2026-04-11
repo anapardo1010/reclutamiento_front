@@ -1,0 +1,190 @@
+<!-- candidatos.component.html — recutME HR Platform -->
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <div class="brand">
+      <div class="brand-icon">R</div>
+      <div class="brand-text">
+        <span class="brand-name">recutME</span>
+        <span class="brand-tagline">HR Platform</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <span class="nav-link active">Candidatos</span>
+      <button class="nav-link" id="nav-etapas">Etapas de reclutamiento</button>
+    </div>
+  </div>
+  <div class="navbar-right">
+    <div class="user-chip">
+      <div class="user-avatar-nav">LC</div>
+      <div class="user-info">
+        <span class="user-name-nav">Laura Castillo</span>
+        <span class="user-role-nav">Reclutadora Senior</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Página principal ────────────────────────────────────── -->
+<div class="page">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div class="page-title-group">
+      <h1 class="page-title">Candidatos</h1>
+      <p class="page-subtitle">Banco de talento · <span id="stats-total">—</span> registros</p>
+    </div>
+    <button class="btn btn-primary" id="btn-nuevo">
+      <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+      </svg>
+      Nuevo candidato
+    </button>
+  </div>
+
+  <!-- Estadísticas -->
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon stat-icon--purple">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0"/>
+        </svg>
+      </div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-total">—</div>
+        <div class="stat-label">Total candidatos</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon--green">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+      </div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-activos">—</div>
+        <div class="stat-label">En proceso activo</div>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon stat-icon--gray">
+        <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/>
+        </svg>
+      </div>
+      <div class="stat-body">
+        <div class="stat-value" id="stat-inactivos">—</div>
+        <div class="stat-label">Descartados</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Filtros -->
+  <div class="toolbar">
+    <div class="filter-tabs">
+      <button class="tab-btn active" data-filter="todos" id="filter-todos">Todos</button>
+      <button class="tab-btn" data-filter="activos" id="filter-activos">Solo activos</button>
+    </div>
+    <div class="search-box">
+      <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11A6 6 0 115 11a6 6 0 0112 0z"/>
+      </svg>
+      <input class="search-input" type="number" id="search-id" placeholder="Buscar por ID…" min="1" />
+      <button class="search-clear hidden" id="search-clear" title="Limpiar búsqueda">✕</button>
+    </div>
+  </div>
+
+  <!-- Spotlight: resultado de búsqueda por ID -->
+  <div class="spotlight hidden" id="spotlight">
+    <div class="spotlight-avatar" id="sp-avatar"></div>
+    <div class="spotlight-info">
+      <div class="spotlight-name" id="sp-name"></div>
+      <div class="spotlight-meta" id="sp-meta"></div>
+    </div>
+    <div class="spotlight-badge-wrap">
+      <span class="status-badge" id="sp-status"></span>
+    </div>
+    <div class="spotlight-dates" id="sp-dates"></div>
+    <button class="spotlight-close" id="spotlight-close" title="Cerrar">
+      <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Tabla -->
+  <div class="table-card">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="id-th">ID</th>
+          <th>Candidato</th>
+          <th>Correo electrónico</th>
+          <th>Teléfono</th>
+          <th>Estado</th>
+          <th>Registro</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody id="table-body">
+        <tr>
+          <td colspan="6">
+            <div class="state-cell">
+              <div class="spinner"></div>
+              <span>Cargando candidatos…</span>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /.page -->
+
+<!-- ── Modal: Nuevo candidato ──────────────────────────────── -->
+<div class="modal-overlay hidden" id="modal-overlay">
+  <div class="modal" role="dialog" aria-labelledby="modal-title">
+    <div class="modal-header">
+      <div>
+        <h3 class="modal-title" id="modal-title">Registrar candidato</h3>
+        <p class="modal-subtitle">Completa la información básica.</p>
+      </div>
+      <button class="modal-close-btn" id="modal-close" aria-label="Cerrar">
+        <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-row">
+        <div class="field">
+          <label class="field-label" for="create-name">Nombre <span class="req">*</span></label>
+          <input class="field-input" type="text" id="create-name" placeholder="Ej. Laura" autocomplete="given-name" />
+        </div>
+        <div class="field">
+          <label class="field-label" for="create-lastName">Apellidos <span class="req">*</span></label>
+          <input class="field-input" type="text" id="create-lastName" placeholder="Ej. Martínez" autocomplete="family-name" />
+        </div>
+      </div>
+      <div class="field">
+        <label class="field-label" for="create-email">Correo electrónico <span class="req">*</span></label>
+        <input class="field-input" type="email" id="create-email" placeholder="laura.martinez@correo.com" autocomplete="email" />
+      </div>
+      <div class="field">
+        <label class="field-label" for="create-phone">Teléfono</label>
+        <input class="field-input" type="tel" id="create-phone" placeholder="Ej. 5512345678" autocomplete="tel" />
+      </div>
+      <p id="modal-error" class="modal-error hidden"></p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" id="modal-cancel">Cancelar</button>
+      <button class="btn btn-primary" id="btn-crear">
+        <span id="btn-crear-text">Registrar candidato</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ── Toasts ─────────────────────────────────────────────── -->
+<div id="toast-container"></div>

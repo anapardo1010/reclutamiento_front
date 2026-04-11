@@ -1,0 +1,225 @@
+@use '../../styles/variables' as v;
+
+// ── Badge pendiente ────────────────────────────────────────────────
+.pending-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  background: #FEF3C7;
+  color: #92400E;
+  border: 1px solid #FDE68A;
+  border-radius: v.$radius-full;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+// ── Alerta placeholder ─────────────────────────────────────────────
+.placeholder-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #FFFBEB;
+  border: 1px solid #FDE68A;
+  border-left: 4px solid #F59E0B;
+  border-radius: v.$radius-sm;
+  padding: 14px 18px;
+  margin-bottom: 24px;
+  font-size: 0.875rem;
+  color: #78350F;
+  line-height: 1.6;
+
+  svg { flex-shrink: 0; margin-top: 1px; color: #F59E0B; }
+}
+
+// ── Grid de dos columnas ───────────────────────────────────────────
+.initiative-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: start;
+
+  @media (max-width: 900px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.initiative-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+// ── Tarjeta ────────────────────────────────────────────────────────
+.initiative-card {
+  background: v.$surface;
+  border: 1px solid v.$border;
+  border-radius: v.$radius;
+  overflow: hidden;
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border-bottom: 1px solid v.$border;
+  background: v.$surface-alt;
+}
+
+.card-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: v.$radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  &--purple { background: v.$primary-light; color: v.$primary; }
+  &--green  { background: v.$success-light; color: v.$success; }
+  &--orange { background: #FEF3C7; color: #D97706; }
+  &--blue   { background: #DBEAFE; color: #2563EB; }
+}
+
+.card-title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: v.$gray-800;
+  margin: 0;
+}
+
+.card-body {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+// ── Descripción ────────────────────────────────────────────────────
+.description-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.desc-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: v.$text-muted;
+  margin: 0;
+}
+
+.desc-text {
+  font-size: 0.875rem;
+  color: v.$text;
+  line-height: 1.65;
+  margin: 0;
+}
+
+// ── Criterios ──────────────────────────────────────────────────────
+.criteria-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.criteria-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.85rem;
+  color: v.$text;
+  line-height: 1.6;
+
+  code {
+    font-size: 0.8rem;
+    background: v.$gray-100;
+    border: 1px solid v.$gray-200;
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: v.$primary;
+    font-family: 'Courier New', monospace;
+  }
+}
+
+.criteria-check {
+  width: 18px;
+  height: 18px;
+  border: 2px solid v.$gray-300;
+  border-radius: 4px;
+  flex-shrink: 0;
+  margin-top: 1px;
+  background: v.$surface;
+}
+
+// ── Tareas de implementación ───────────────────────────────────────
+.task-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-section-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: v.$text-muted;
+  padding-bottom: 4px;
+  border-bottom: 1px solid v.$border;
+
+  code {
+    font-size: 0.72rem;
+    background: v.$gray-100;
+    border-radius: 3px;
+    padding: 1px 4px;
+    font-family: 'Courier New', monospace;
+  }
+}
+
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 0.845rem;
+  color: v.$text;
+  line-height: 1.6;
+
+  code {
+    font-size: 0.8rem;
+    background: v.$gray-100;
+    border: 1px solid v.$gray-200;
+    border-radius: 4px;
+    padding: 1px 5px;
+    color: v.$primary;
+    font-family: 'Courier New', monospace;
+  }
+}
+
+.task-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: v.$gray-400;
+  flex-shrink: 0;
+  margin-top: 8px;
+}
+
+// ── Nota final ─────────────────────────────────────────────────────
+.placeholder-note {
+  font-size: 0.8rem;
+  background: v.$primary-light;
+  color: v.$primary;
+  border-radius: v.$radius-xs;
+  padding: 10px 14px;
+  line-height: 1.5;
+  border-left: 3px solid v.$primary;
+}

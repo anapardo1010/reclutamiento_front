@@ -1,0 +1,167 @@
+// main.scss — estilos globales de recutME
+@use 'variables' as v;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+  background: v.$gray-100;
+  color: v.$text;
+  min-height: 100vh;
+}
+
+// ── Navbar ────────────────────────────────────────────────────────────
+.navbar {
+  background: v.$surface;
+  border-bottom: 1px solid v.$border;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 28px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: v.$shadow-xs;
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  background: v.$primary;
+  color: #fff;
+  border-radius: v.$radius-xs;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.03em;
+  flex-shrink: 0;
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.brand-name {
+  font-size: 1rem;
+  font-weight: 700;
+  color: v.$text;
+  letter-spacing: -0.02em;
+}
+
+.brand-tagline {
+  font-size: 0.68rem;
+  color: v.$text-muted;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-link {
+  padding: 6px 14px;
+  border-radius: v.$radius-xs;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: v.$text-secondary;
+  cursor: pointer;
+  transition: all 0.15s;
+  text-decoration: none;
+
+  &.active {
+    background: v.$primary-light;
+    color: v.$primary;
+    font-weight: 600;
+  }
+
+  &.disabled {
+    opacity: 0.4;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  &:hover:not(.active):not(.disabled) {
+    background: v.$gray-100;
+    color: v.$text;
+  }
+}
+
+.navbar-right {
+  display: flex;
+  align-items: center;
+}
+
+.user-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: v.$radius-sm;
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover { background: v.$gray-100; }
+}
+
+.user-avatar-nav {
+  width: 32px;
+  height: 32px;
+  border-radius: v.$radius-full;
+  background: linear-gradient(135deg, v.$primary, v.$primary-hover);
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.user-name-nav {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: v.$text;
+}
+
+.user-role-nav {
+  font-size: 0.72rem;
+  color: v.$text-muted;
+}
+
+// ── Scrollbar ─────────────────────────────────────────────────────────
+::-webkit-scrollbar        { width: 6px; height: 6px; }
+::-webkit-scrollbar-track  { background: transparent; }
+::-webkit-scrollbar-thumb  { background: v.$gray-300; border-radius: 3px; }

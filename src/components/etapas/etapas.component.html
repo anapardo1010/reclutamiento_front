@@ -1,0 +1,276 @@
+<!-- etapas.component.html — recutME HR Platform -->
+
+<!--
+  ╔══════════════════════════════════════════════════════════════════╗
+  ║  PLACEHOLDER EDUCATIVO — ETAPAS DE RECLUTAMIENTO               ║
+  ║                                                                  ║
+  ║  Este archivo es temporal. Contiene la descripción de la        ║
+  ║  iniciativa de negocio que el alumno debe implementar.          ║
+  ║                                                                  ║
+  ║  Una vez implementada la funcionalidad real, este archivo        ║
+  ║  debe REEMPLAZARSE con la vista final de Etapas.                ║
+  ╚══════════════════════════════════════════════════════════════════╝
+-->
+
+<!-- ── Navbar ──────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-left">
+    <div class="brand">
+      <div class="brand-icon">R</div>
+      <div class="brand-text">
+        <span class="brand-name">recutME</span>
+        <span class="brand-tagline">HR Platform</span>
+      </div>
+    </div>
+    <div class="nav-links">
+      <button class="nav-link" id="nav-candidatos">Candidatos</button>
+      <span class="nav-link active">Etapas de reclutamiento</span>
+    </div>
+  </div>
+  <div class="navbar-right">
+    <div class="user-chip">
+      <div class="user-avatar-nav">LC</div>
+      <div class="user-info">
+        <span class="user-name-nav">Laura Castillo</span>
+        <span class="user-role-nav">Reclutadora Senior</span>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Página ────────────────────────────────────────────────── -->
+<div class="page">
+
+  <!-- Encabezado -->
+  <div class="page-header">
+    <div class="page-title-group">
+      <h1 class="page-title">Etapas de reclutamiento</h1>
+      <p class="page-subtitle">Módulo en desarrollo · Iniciativa de negocio pendiente</p>
+    </div>
+    <span class="pending-badge">PENDIENTE DE IMPLEMENTACIÓN</span>
+  </div>
+
+  <!-- Alerta placeholder -->
+  <div class="placeholder-alert">
+    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round"
+        d="M12 9v4m0 4h.01M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/>
+    </svg>
+    <p>
+      Este es un <strong>placeholder educativo</strong>. Aquí encontrarás la descripción completa
+      de la funcionalidad que debes construir. Una vez implementada, elimina este archivo y
+      reemplázalo con la vista real.
+    </p>
+  </div>
+
+  <div class="initiative-grid">
+
+    <!-- ── Columna izquierda ──────────────────────────────── -->
+    <div class="initiative-col">
+
+      <!-- Descripción -->
+      <div class="initiative-card">
+        <div class="card-header">
+          <div class="card-icon card-icon--purple">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414A1 1 0 0121 9.414V19a2 2 0 01-2 2z"/>
+            </svg>
+          </div>
+          <h2 class="card-title">Descripción de la iniciativa</h2>
+        </div>
+        <div class="card-body">
+          <div class="description-block">
+            <h4 class="desc-label">Contexto</h4>
+            <p class="desc-text">
+              El sistema actual permite registrar candidatos, pero <strong>no rastrea en qué
+              etapa del proceso de reclutamiento está cada uno</strong>. Esto genera desorden
+              operativo y falta de visibilidad para el equipo de RH.
+            </p>
+          </div>
+          <div class="description-block">
+            <h4 class="desc-label">Requerimiento</h4>
+            <p class="desc-text">
+              Crear un <strong>catálogo de fases de reclutamiento</strong>
+              (ej. Postulado, Entrevista RH, Entrevista Técnica, Oferta, Contratado, Rechazado)
+              y una tabla que <strong>asigne y actualice la fase actual de cada candidato</strong>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Criterios de aceptación -->
+      <div class="initiative-card">
+        <div class="card-header">
+          <div class="card-icon card-icon--green">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+          </div>
+          <h2 class="card-title">Criterios de aceptación</h2>
+        </div>
+        <div class="card-body">
+          <ul class="criteria-list">
+            <li class="criteria-item pending">
+              <span class="criteria-check"></span>
+              <span>Crear la entidad <code>FaseReclutamiento</code> con los campos:
+                <code>id</code>, <code>nombre</code>, <code>descripcion</code>,
+                <code>orden</code>, <code>createdAt</code>.</span>
+            </li>
+            <li class="criteria-item pending">
+              <span class="criteria-check"></span>
+              <span>Crear la entidad <code>EtapaCandidato</code> que relacione un
+                <code>Candidato</code> con una <code>FaseReclutamiento</code>, con los campos:
+                <code>id</code>, <code>candidato</code>, <code>fase</code>,
+                <code>comentario</code>, <code>fechaAsignacion</code>, <code>updatedAt</code>.</span>
+            </li>
+            <li class="criteria-item pending">
+              <span class="criteria-check"></span>
+              <span>El CRUD de <code>FaseReclutamiento</code> debe permitir:
+                crear, obtener todos, obtener por id.</span>
+            </li>
+            <li class="criteria-item pending">
+              <span class="criteria-check"></span>
+              <span>El endpoint de <code>EtapaCandidato</code> debe permitir
+                <strong>asignar y actualizar</strong> la fase actual de un candidato.</span>
+            </li>
+            <li class="criteria-item pending">
+              <span class="criteria-check"></span>
+              <span><strong>No puede</strong> haber más de una fase activa simultáneamente
+                por candidato.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── Columna derecha ─────────────────────────────────── -->
+    <div class="initiative-col">
+
+      <!-- Guía backend -->
+      <div class="initiative-card">
+        <div class="card-header">
+          <div class="card-icon card-icon--orange">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2"/>
+            </svg>
+          </div>
+          <h2 class="card-title">Lo que debes crear en el Backend</h2>
+        </div>
+        <div class="card-body">
+          <div class="task-group">
+            <div class="task-section-label">Entidades (JPA)</div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>FaseReclutamiento.java</code> — entidad con <code>@Entity</code>,
+                campos: id, nombre, descripcion, orden, createdAt</div>
+            </div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>EtapaCandidato.java</code> — entidad con <code>@ManyToOne</code>
+                hacia <code>Candidato</code> y <code>FaseReclutamiento</code></div>
+            </div>
+          </div>
+          <div class="task-group">
+            <div class="task-section-label">Repositorios (Spring Data JPA)</div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>FaseReclutamientoRepositorio.java</code></div>
+            </div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>EtapaCandidatoRepositorio.java</code> — incluir query para
+                verificar fase activa existente por candidato</div>
+            </div>
+          </div>
+          <div class="task-group">
+            <div class="task-section-label">Servicios y Controladores</div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>FaseReclutamientoServicio.java</code> + controlador con endpoints:
+                <code>GET /fases</code>, <code>GET /fases/{id}</code>, <code>POST /fases</code></div>
+            </div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>EtapaCandidatoServicio.java</code> + controlador:
+                <code>POST /etapas</code> (asignar), <code>PATCH /etapas/{id}</code> (actualizar)</div>
+            </div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div>Validación: si candidato ya tiene fase activa, lanzar
+                <code>ReclutamientoBusinessException</code></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guía frontend -->
+      <div class="initiative-card">
+        <div class="card-header">
+          <div class="card-icon card-icon--blue">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+            </svg>
+          </div>
+          <h2 class="card-title">Lo que debes crear en el Frontend</h2>
+        </div>
+        <div class="card-body">
+          <div class="task-group">
+            <div class="task-section-label">Modelos (<code>src/models/</code>)</div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>fase.model.ts</code> — interfaz <code>FaseReclutamiento</code>
+                con: id, nombre, descripcion, orden, createdAt</div>
+            </div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>etapa.model.ts</code> — interfaz <code>EtapaCandidato</code>
+                y <code>EtapaCandidatoCreate</code></div>
+            </div>
+          </div>
+          <div class="task-group">
+            <div class="task-section-label">Servicios (<code>src/services/</code>)</div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>fase.service.ts</code> — funciones: <code>obtenerFases()</code>,
+                <code>crearFase()</code></div>
+            </div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div><code>etapa.service.ts</code> — funciones: <code>asignarEtapa()</code>,
+                <code>actualizarEtapa()</code></div>
+            </div>
+          </div>
+          <div class="task-group">
+            <div class="task-section-label">Componente (<code>src/components/etapas/</code>)</div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div>Reemplazar <code>etapas.component.html</code> con la vista real: tabla de
+                candidatos con su etapa actual, selector de fase, botón para actualizar</div>
+            </div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div>Actualizar <code>etapas.component.ts</code> — cargar fases disponibles al
+                montar, permitir asignar/cambiar etapa por candidato</div>
+            </div>
+            <div class="task-item">
+              <span class="task-dot"></span>
+              <div>Estilizar en <code>etapas.component.scss</code> — puedes usar
+                <code>_variables.scss</code> igual que en el módulo de Candidatos</div>
+            </div>
+          </div>
+          <div class="placeholder-note">
+            <strong>Recuerda:</strong> cuando tu implementación esté lista,
+            elimina todo este contenido de placeholder y el comentario del encabezado.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- /.page -->
